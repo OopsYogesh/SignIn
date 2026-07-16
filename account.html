@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northgate | Login &amp; Registration</title>
+  <meta name="description" content="Northgate Security Guard Licensing - Login, Register, and manage your account.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/root.css">
+  <link rel="stylesheet" href="./account.css">
+
+  <script src="../../js/jquery-3.6.4.min.js"></script>
+  <script src="./account.js" defer></script>
+  <script src="../../js/main.js" defer></script>
+
+</head>
+<body>
+
+
+   <!-- loading baar -->
+<div id="preloader" class="preloader">
+  <div class="preloader__content">
+    <div class="preloader__logo">
+      <span class="preloader__logo-mark">N</span>
+      <span class="preloader__logo-text">Northgate</span>
+    </div>
+    <div class="preloader__bar-container">
+      <div class="preloader__bar"></div>
+    </div>
+  </div>
+</div>
+ 
+
+<div class="main-content">
+
+  <header class="navbar" id="navbar">
+    <div class="navbar__container">
+      <a href="index.html" class="navbar__logo">
+        <span class="navbar__logo-mark">N</span>
+        <span class="navbar__logo-text">Northgate</span>
+      </a>
+
+      <button class="navbar__toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="navbar__nav" id="navMenu">
+        <ul class="navbar__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="license.html">Security Guard Licence</a></li>
+          <li><a href="exam-help.html">Exam Help</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="services.html">Services</a></li>
+        </ul>
+        <a href="../home/home.html" class="btn btn--outline navbar__back-btn">Back to Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__container">
+        <h1 class="hero__title">Access Your Account.</h1>
+        <p class="hero__subtitle">
+          Sign in or create your Northgate account to start, track, and manage your
+          Security Guard Licence application across Canada — quickly and securely.
+        </p>
+      </div>
+    </section>
+
+    <section class="auth-section" id="authCard">
+      <div class="auth-card">
+
+        <div class="auth-card__tabs" id="authTabs" role="tablist" aria-label="Authentication options">
+          <button class="auth-tab is-active" data-target="login" role="tab" aria-selected="true">Login</button>
+          <button class="auth-tab" data-target="register" role="tab" aria-selected="false">Register</button>
+        </div>
+
+        <div class="auth-card__body">
+
+          <div class="auth-panel is-active" id="panel-login" data-panel="login">
+            <div class="auth-panel__header">
+              <h2>Welcome back</h2>
+              <p>Log in to continue your licensing journey.</p>
+            </div>
+
+            <form class="auth-form" id="loginForm" novalidate>
+              <div class="form-group">
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" name="email" placeholder="you@example.com" required>
+                <span class="form-error" data-error-for="loginEmail"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <div class="input-with-icon">
+                  <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required>
+                  <button type="button" class="toggle-password" data-target="loginPassword" aria-label="Show password">
+                    <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span class="form-error" data-error-for="loginPassword"></span>
+              </div>
+
+              <div class="form-row form-row--between">
+                <label class="checkbox">
+                  <!-- <input type="checkbox" id="rememberMe" name="rememberMe">
+                  <span class="checkbox__mark"></span>
+                  Remember Me -->
+                </label>
+                <button type="button" class="link-btn" data-target="forgot">Forgot Password?</button>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--block">Login</button>
+
+              <p class="auth-switch">
+                Don't have an account?
+                <button type="button" class="link-btn" data-target="register">Create one</button>
+              </p>
+            </form>
+          </div>
+
+          <div class="auth-panel" id="panel-register" data-panel="register">
+            
+            <div id="register-step-email" class="register-step is-active">
+              <div class="auth-panel__header">
+                <h2>Create your account</h2>
+                <p>Enter your email to verify and start registration.</p>
+              </div>
+              <form class="auth-form" id="registerEmailForm" novalidate>
+                <div class="form-group">
+                  <label for="registerEmail">Email Address</label>
+                  <input type="email" id="registerEmail" name="email" placeholder="you@example.com" required>
+                  <span class="form-error" data-error-for="registerEmail"></span>
+                </div>
+                <button type="submit" class="btn btn--primary btn--block">Send OTP</button>
+                <p class="auth-switch">
+                  Already have an account?
+                  <button type="button" class="link-btn" data-target="login">Log in</button>
+                </p>
+              </form>
+            </div>
+
+            <div id="register-step-otp" class="register-step">
+              <div class="auth-panel__header">
+                <h2>Verify your email</h2>
+                <p>Enter the 6-digit verification code sent to your email.</p>
+              </div>
+              <form class="auth-form" id="registerOtpForm" novalidate>
+                <div class="otp-group" id="regOtpGroup">
+                  <input type="text" inputmode="numeric" maxlength="1" class="otp-input" aria-label="Digit 1" required>
+                  <input type="text" inputmode="numeric" maxlength="1" class="otp-input" aria-label="Digit 2" required>
+                  <input type="text" inputmode="numeric" maxlength="1" class="otp-input" aria-label="Digit 3" required>
+                  <input type="text" inputmode="numeric" maxlength="1" class="otp-input" aria-label="Digit 4" required>
+                  <input type="text" inputmode="numeric" maxlength="1" class="otp-input" aria-label="Digit 5" required>
+                  <input type="text" inputmode="numeric" maxlength="1" class="otp-input" aria-label="Digit 6" required>
+                </div>
+                <span class="form-error" data-error-for="regOtpGroup"></span>
+
+                <button type="submit" class="btn btn--primary btn--block">Verify & Continue</button>
+
+                <p class="auth-switch">
+                  Didn't receive a code?
+                  <button type="button" class="link-btn" id="regResendOtp">Resend OTP</button>
+                </p>
+              </form>
+            </div>
+
+            <div id="register-step-details" class="register-step">
+              <div class="auth-panel__header">
+                <h2>Complete your profile</h2>
+                <p>Fill in your personal and location details below.</p>
+              </div>
+              <form class="auth-form" id="registerDetailsForm" novalidate>
+                
+                <div class="form-group">
+                  <label for="verifiedEmailDisplay">Email Address</label>
+                  <div class="input-verified-wrapper">
+                    <input type="email" id="verifiedEmailDisplay" disabled class="input-verified">
+                    <span class="badge-verified">✓ Verified</span>
+                  </div>
+                </div>
+
+                <div class="form-row form-row--two">
+                  <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" placeholder="John" required>
+                    <span class="form-error" data-error-for="firstName"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" placeholder="Smith" required>
+                    <span class="form-error" data-error-for="lastName"></span>
+                  </div>
+                </div>
+
+                <div class="form-row form-row--two">
+                  <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required>
+                    <span class="form-error" data-error-for="phone"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="province">Province</label>
+                    <select id="province" name="province" required>
+                      <option value="" disabled selected>Select province</option>
+                      <option value="AB">Alberta</option>
+                      <option value="BC">British Columbia</option>
+                      <option value="MB">Manitoba</option>
+                      <option value="NB">New Brunswick</option>
+                      <option value="NL">Newfoundland and Labrador</option>
+                      <option value="NS">Nova Scotia</option>
+                      <option value="NT">Northwest Territories</option>
+                      <option value="NU">Nunavut</option>
+                      <option value="ON">Ontario</option>
+                      <option value="PE">Prince Edward Island</option>
+                      <option value="QC">Quebec</option>
+                      <option value="SK">Saskatchewan</option>
+                      <option value="YT">Yukon</option>
+                    </select>
+                    <span class="form-error" data-error-for="province"></span>
+                  </div>
+                </div>
+
+                <div class="form-row form-row--two">
+                  <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <div class="input-with-icon">
+                      <input type="password" id="registerPassword" name="password" placeholder="Min 8 chars" required>
+                      <button type="button" class="toggle-password" data-target="registerPassword" aria-label="Show password">
+                        <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                    </div>
+                    <span class="form-error" data-error-for="registerPassword"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-with-icon">
+                      <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" required>
+                      <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Show password">
+                        <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                    </div>
+                    <span class="form-error" data-error-for="confirmPassword"></span>
+                  </div>
+                </div>
+
+                <label class="checkbox checkbox--terms">
+                  <input type="checkbox" id="acceptTerms" name="acceptTerms" required>
+                  <span class="checkbox__mark"></span>
+                  I accept the <a href="terms.html" target="_blank">Terms &amp; Conditions</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>
+                </label>
+                <span class="form-error" data-error-for="acceptTerms"></span>
+
+                <button type="submit" class="btn btn--primary btn--block">Complete Registration</button>
+              </form>
+            </div>
+
+          </div>
+
+          <div class="auth-panel" id="panel-forgot" data-panel="forgot">
+            <div class="auth-panel__header">
+              <h2>Forgot your password?</h2>
+              <p>Enter your email and we'll send you a one-time verification code.</p>
+            </div>
+
+            <form class="auth-form" id="forgotForm" novalidate>
+              <div class="form-group">
+                <label for="forgotEmail">Email Address</label>
+                <input type="email" id="forgotEmail" name="email" placeholder="you@example.com" required>
+                <span class="form-error" data-error-for="forgotEmail"></span>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--block">Send OTP</button>
+
+              <p class="auth-switch">
+                Remembered your password?
+                <button type="button" class="link-btn" data-target="login">Back to Login</button>
+              </p>
+            </form>
+          </div>
+
+          <div class="auth-panel" id="panel-otp" data-panel="otp">
+            <div class="auth-panel__header">
+              <h2>Verify your identity</h2>
+              <p>Enter the 6-digit code sent to your email address.</p>
+            </div>
+
+            <form class="auth-form" id="otpForm" novalidate>
+              <div class="otp-group" id="otpGroup">
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-input" aria-label="Digit 1" required>
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-input" aria-label="Digit 2" required>
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-input" aria-label="Digit 3" required>
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-input" aria-label="Digit 4" required>
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-input" aria-label="Digit 5" required>
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-input" aria-label="Digit 6" required>
+              </div>
+              <span class="form-error" data-error-for="otpGroup"></span>
+
+              <button type="submit" class="btn btn--primary btn--block">Verify Code</button>
+
+              <p class="auth-switch">
+                Didn't receive a code?
+                <button type="button" class="link-btn" id="resendOtp">Resend OTP</button>
+              </p>
+            </form>
+          </div>
+
+          <div class="auth-panel" id="panel-reset" data-panel="reset">
+            <div class="auth-panel__header">
+              <h2>Reset your password</h2>
+              <p>Create a new password to secure your account.</p>
+            </div>
+
+            <form class="auth-form" id="resetForm" novalidate>
+              <div class="form-group">
+                <label for="newPassword">New Password</label>
+                <div class="input-with-icon">
+                  <input type="password" id="newPassword" name="newPassword" placeholder="Enter new password" required>
+                  <button type="button" class="toggle-password" data-target="newPassword" aria-label="Show password">
+                    <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span class="form-error" data-error-for="newPassword"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="confirmNewPassword">Confirm Password</label>
+                <div class="input-with-icon">
+                  <input type="password" id="confirmNewPassword" name="confirmNewPassword" placeholder="Re-enter new password" required>
+                  <button type="button" class="toggle-password" data-target="confirmNewPassword" aria-label="Show password">
+                    <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span class="form-error" data-error-for="confirmNewPassword"></span>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--block">Update Password</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  </div>
+
+
+</body>
+</html>
